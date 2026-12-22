@@ -1,0 +1,7 @@
+[
+  {"id": "main", "label": "스위치 1", "platform": "switch",
+   "device": "/dev/video0", "pad_url": "http://<파이 주소>:8090", "audio": "hw:CARD=MS2109"},
+  {"id": "switch2", "label": "스위치 2", "platform": "switch",
+   "device": "/dev/video2", "pad_url": "http://<두번째 Pi Tailscale 주소>:8090", "audio": "hw:CARD=MS2109_1"},
+  {"id": "ds1", "label": "DS", "platform": "ds"}
+]

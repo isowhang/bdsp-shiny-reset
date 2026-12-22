@@ -1,0 +1,9 @@
+{
+  "_설명": "insideGadgets Wireless TX 보드용 예시. TX 버튼 입력은 GND로 끌어내리면 눌림 → active_high=false. Pi 3.3V/GND 로 TX 전원. 핀 번호는 BCM, 실제 배선에 맞게 바꿀 것",
+  "active_high": false,
+  "pins": {
+    "A": 17, "B": 27, "START": 22, "SELECT": 23,
+    "DPAD_UP": 5, "DPAD_DOWN": 6, "DPAD_LEFT": 13, "DPAD_RIGHT": 19,
+    "L": 26, "R": 16
+  }
+}

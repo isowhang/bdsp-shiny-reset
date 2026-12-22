@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+
+# Pi에서 생기는 기록/비밀 파일 (혹시 복사돼 와도 올리지 않음)
+bdsp_ntfy_topic.txt
+bdsp_reset_count.txt
+bdsp_baseline.json
+bdsp_detect_log.csv
+bdsp_state
+bdsp_stop
+bdsp_quit
+bdsp_target
+bdsp_shots/
+bdsp_dialga/
+bdsp_*/
+encounter_rec/
+*.bak_*
+pico_ds/build/
+*.jks
+*.keystore

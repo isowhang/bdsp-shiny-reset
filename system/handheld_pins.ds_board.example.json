@@ -1,0 +1,9 @@
+{
+  "_설명": "기판 DS 직접 배선 예시. 버튼 접점의 '신호 쪽'(GND가 아닌 쪽)을 Pi GPIO에, DS GND를 Pi GND에 연결. 누를 때만 GND로 당김(open_drain). 핀 번호는 BCM, 실제 배선에 맞게",
+  "mode": "open_drain",
+  "pins": {
+    "A": 17, "B": 27, "X": 22, "Y": 23,
+    "L": 24, "R": 25, "START": 5, "SELECT": 6,
+    "DPAD_UP": 12, "DPAD_DOWN": 13, "DPAD_LEFT": 19, "DPAD_RIGHT": 26
+  }
+}

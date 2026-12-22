@@ -1,0 +1,60 @@
+# PicoDS 펌웨어(pico_ds/) 빌드 → GitHub 릴리스 "pico-ds-latest" 에 pico_ds.uf2
+# Pico 의 BOOTSEL 버튼을 누른 채 USB 를 꽂으면 나오는 RPI-RP2 드라이브에 uf2 를 복사하면 설치됨
+name: PicoDS firmware
+
+on:
+  push:
+    paths:
+      - "pico_ds/**"
+      - ".github/workflows/pico_ds.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pico-ds
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib cmake ninja-build
+          git clone --depth 1 --branch 2.1.1 https://github.com/raspberrypi/pico-sdk "$RUNNER_TEMP/pico-sdk"
+          git -C "$RUNNER_TEMP/pico-sdk" submodule update --init --depth 1 lib/tinyusb
+
+      - name: Build
+        # 러너의 새 g++ 에서 pico-sdk 2.1.1 의 pioasm(호스트 도구)이 <cstdint> 를 빠뜨려 실패 → 강제로 포함
+        env:
+          CXXFLAGS: -include cstdint
+        run: |
+          set -o pipefail
+          PICO_SDK_PATH="$RUNNER_TEMP/pico-sdk" cmake -G Ninja -B build -S pico_ds -DPICO_BOARD=pico 2>&1 | tee build-log.txt
+          cmake --build build 2>&1 | tee -a build-log.txt
+          cp build/pico_ds.uf2 pico_ds.uf2
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete pico-ds-latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create pico-ds-latest pico_ds.uf2 \
+            --title "PicoDS 펌웨어 (빌드 ${{ github.run_number }})" \
+            --notes "브랜치 ${{ github.ref_name }} / ${{ github.sha }}" \
+            --target "${{ github.sha }}" --prerelease
+
+      - name: Upload failure log
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete pico-ds-build-log --yes --cleanup-tag 2>/dev/null || true
+          tail -c 200000 build-log.txt > log.txt 2>/dev/null || echo "no log" > log.txt
+          gh release create pico-ds-build-log log.txt --title "PicoDS 빌드 실패 로그" \
+            --notes "${{ github.sha }}" --target "${{ github.sha }}" --prerelease
