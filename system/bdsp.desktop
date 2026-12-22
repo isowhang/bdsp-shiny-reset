@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=BDSP 리셋
+Comment=이로치 리셋 매크로 + 카운터
+Exec=bash -c "$HOME/start_bdsp.sh"
+Icon=applications-games
+Terminal=true

@@ -1,0 +1,13 @@
+# /etc/systemd/system/bt-agent.service  (sudo apt install bluez-tools 필요)
+# 화면 없이(headless) 쓸 때 블루투스 페어링 요청을 자동 수락
+[Unit]
+Description=Bluetooth auto-accept agent
+After=bluetooth.service
+Requires=bluetooth.service
+
+[Service]
+ExecStart=/usr/bin/bt-agent -c NoInputNoOutput
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

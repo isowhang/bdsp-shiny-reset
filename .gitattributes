@@ -1,0 +1,4 @@
+# Pi(리눅스)에서 실행하는 파일이라 줄바꿈을 항상 LF로 유지
+* text=auto eol=lf
+*.png binary
+*.jpg binary
